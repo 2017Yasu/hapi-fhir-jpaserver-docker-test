@@ -1,10 +1,10 @@
 {
   "resourceType": "ValueSet",
-  "id": "23",
+  "id": "1022",
   "meta": {
     "extension": [ {
       "url": "http://hapifhir.io/fhir/StructureDefinition/valueset-expansion-message",
-      "valueString": "ValueSet \"ValueSet.url[http://example.org/svcm/example-valueset]\" has not yet been pre-expanded. Performing in-memory expansion without parameters. Current status: FAILED_TO_EXPAND | The ValueSet has been picked up by a scheduled task and pre-expansion has failed."
+      "valueString": "ValueSet \"ValueSet.url[http://example.org/svcm/example-valueset]\" has not yet been pre-expanded. Performing in-memory expansion without parameters. Current status: EXPANSION_IN_PROGRESS | The ValueSet has been picked up by a batch job and pre-expansion is in progress."
     } ],
     "versionId": "1"
   },
@@ -16,8 +16,8 @@
     } ]
   },
   "expansion": {
-    "identifier": "5d23e38e-2852-4091-8d96-18baaa1f1132",
-    "timestamp": "2024-07-26T03:04:07+00:00",
+    "identifier": "823c2b33-3f6b-4561-b931-0e96032f5ba5",
+    "timestamp": "2026-12-22T06:42:24+00:00",
     "offset": 0,
     "parameter": [ {
       "name": "offset",
