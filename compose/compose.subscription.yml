@@ -22,9 +22,12 @@ services:
 
   notification-receiver:
     container_name: notification-receiver
-    image: mendhak/http-https-echo:44
-    environment:
-      ECHO_BACK_TO_CLIENT: "false"
+    image: node:26.14.0-bookworm-slim
+    command: ["node", "/app/server.mjs"]
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      - ../notification-receiver:/app:ro
 
 configs:
   hapi:
