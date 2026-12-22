@@ -1,10 +1,10 @@
 {
   "resourceType": "ValueSet",
-  "id": "23",
+  "id": "1022",
   "meta": {
     "extension": [ {
       "url": "http://hapifhir.io/fhir/StructureDefinition/valueset-expansion-message",
-      "valueString": "ValueSet \"ValueSet.url[http://example.org/svcm/example-valueset]\" has not yet been pre-expanded. Performing in-memory expansion without parameters. Current status: NOT_EXPANDED | The ValueSet is waiting to be picked up and pre-expanded by a scheduled task."
+      "valueString": "ValueSet \"ValueSet.url[http://example.org/svcm/example-valueset]\" has not yet been pre-expanded. Performing in-memory expansion without parameters. Current status: EXPANSION_IN_PROGRESS | The ValueSet has been picked up by a batch job and pre-expansion is in progress."
     } ],
     "versionId": "1"
   },
@@ -16,9 +16,8 @@
     } ]
   },
   "expansion": {
-    "identifier": "7638ab4e-cf87-49ac-a8a1-a0b2c5fe03a6",
-    "timestamp": "2024-07-26T04:04:49+00:00",
-    "total": 1,
+    "identifier": "823c2b33-3f6b-4561-b931-0e96032f5ba5",
+    "timestamp": "2026-12-22T06:42:24+00:00",
     "offset": 0,
     "parameter": [ {
       "name": "offset",
@@ -26,12 +25,6 @@
     }, {
       "name": "count",
       "valueInteger": 1000
-    } ],
-    "contains": [ {
-      "system": "http://example.org/svcm/example",
-      "version": "1.5.1",
-      "code": "example",
-      "display": "Example"
     } ]
   }
 }

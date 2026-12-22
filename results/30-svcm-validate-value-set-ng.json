@@ -5,6 +5,6 @@
     "valueBoolean": false
   }, {
     "name": "message",
-    "valueString": "Unable to validate code http://example.org/not/such/a/system#example - No codes in ValueSet belong to CodeSystem with URL http://example.org/not/such/a/system"
+    "valueString": "Unable to validate code http://example.org/not/such/a/system#example - No codes in ValueSet http://example.org/svcm/example-valueset|1.5.1 belong to CodeSystem with URL http://example.org/not/such/a/system"
   } ]
 }
