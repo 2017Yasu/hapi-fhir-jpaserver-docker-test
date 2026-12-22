@@ -1,12 +1,14 @@
 services:
   fhir:
     container_name: fhir
-    image: "hapiproject/hapi:v7.2.0"
+    image: "hapiproject/hapi:v9.0.0-1"
     ports:
       - "8080:8080"
     configs:
       - source: hapi
         target: /app/config/application.yaml
+    volumes:
+      - ../packages:/packages:ro
 
 configs:
   hapi:
