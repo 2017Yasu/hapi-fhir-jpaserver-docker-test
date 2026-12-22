@@ -1,0 +1,199 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:11111111-1111-4111-8111-111111111111",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Patient"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-0001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 太郎",
+            "family": "架空",
+            "given": [
+              "太郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1960-01-01"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient",
+        "ifNoneExist": "identifier=http://example.org/fhir/sid/patient-id|demo-0001"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:22222222-2222-4222-8222-222222222222",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {
+          "profile": [
+            "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Practitioner"
+          ]
+        },
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/practitioner-id",
+            "value": "demo-dr-01"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 花子",
+            "family": "見本",
+            "given": [
+              "花子"
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Practitioner",
+        "ifNoneExist": "identifier=http://example.org/fhir/sid/practitioner-id|demo-dr-01"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:33333333-3333-4333-8333-333333333333",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "meta": {
+          "profile": [
+            "http://jpfhir.jp/fhir/core/StructureDefinition/JP_ServiceRequest"
+          ]
+        },
+        "status": "completed",
+        "intent": "order",
+        "code": {
+          "text": "生化学検査"
+        },
+        "subject": {
+          "reference": "urn:uuid:11111111-1111-4111-8111-111111111111"
+        },
+        "requester": {
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:44444444-4444-4444-8444-444444444444",
+      "resource": {
+        "resourceType": "Specimen",
+        "type": {
+          "text": "血清"
+        },
+        "subject": {
+          "reference": "urn:uuid:11111111-1111-4111-8111-111111111111"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Specimen"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:55555555-5555-4555-8555-555555555555",
+      "resource": {
+        "resourceType": "Observation",
+        "meta": {
+          "profile": [
+            "http://jpfhir.jp/fhir/core/StructureDefinition/JP_Observation_LabResult"
+          ]
+        },
+        "basedOn": [
+          {
+            "reference": "urn:uuid:33333333-3333-4333-8333-333333333333"
+          }
+        ],
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://jpfhir.jp/fhir/core/CodeSystem/JP_SimpleObservationCategory_CS",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:11111111-1111-4111-8111-111111111111"
+        },
+        "effectiveDateTime": "2026-12-21T09:00:00+09:00",
+        "performer": [
+          {
+            "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
+          }
+        ],
+        "valueQuantity": {
+          "value": 4.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "interpretation": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+                "code": "N",
+                "display": "Normal"
+              }
+            ]
+          }
+        ],
+        "specimen": {
+          "reference": "urn:uuid:44444444-4444-4444-8444-444444444444"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    }
+  ]
+}
