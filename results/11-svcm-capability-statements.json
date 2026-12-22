@@ -1,0 +1,8 @@
+{
+  "resourceType": "OperationOutcome",
+  "issue": [ {
+    "severity": "error",
+    "code": "processing",
+    "diagnostics": "HAPI-0389: Failed to call access method: java.lang.RuntimeException: HAPI-1305: Failed to load package resource NpmPackageVersionResourceEntity[myId=1,myCanonicalUrl=https://profiles.ihe.net/ITI/SVCM/StructureDefinition/IHE.SVCM.Audit.Code.Validate,myCanonicalVersion=1.5.1,myResourceType=StructureDefinition,myDirectory=package,myFilename=StructureDefinition-IHE.SVCM.Audit.Code.Validate.json,myPackageVersion=NpmPackageVersionEntity[myId=1,myPackageId=ihe.iti.svcm,myVersionId=1.5.1,myDescriptionUpper=THE SHARING VALUESETS, CODES, AND MAPS (SVCM) PROFILE DEFINES A LIGHTWEIGHT INTERFACE THROUGH WHICH HEALTHCARE SYSTEMS MAY RETRIEVE CENTRALLY MANAGED UNIFORM NOMENCLATURE AND MAPPINGS BETWEEN CODE...,myFhirVersionId=4.0.1],myResSizeBytes=256338,myVersion=2024-07-25 06:25:07.711286]"
+  } ]
+}
