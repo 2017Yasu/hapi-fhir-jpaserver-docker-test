@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>担当医への通知</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+    --ink: #1d2733;
+    --sub: #566372;
+    --line: #d5dce3;
+    --critical: #b3261e;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #eef2f5;
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif;
+    line-height: 1.6;
+}
+header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+.inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 24px;
+}
+header .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+h1 { margin: 0; font-size: 22px; }
+#status { margin: 0; font-weight: 600; color: var(--sub); }
+#status::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #8a96a3;
+}
+#status.connected { color: #17653a; }
+#status.connected::before { background: #1f8a4f; }
+#status.stopped { color: var(--critical); }
+#status.stopped::before { background: var(--critical); border-radius: 0; }
+#empty {
+    margin: 48px 0;
+    text-align: center;
+    font-size: 20px;
+    color: var(--sub);
+}
+.card {
+    margin: 0 0 20px;
+    background: #fff;
+    border: 2px solid var(--critical);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.card.new { animation: arrive 0.5s ease-out; }
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(-24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .card.new { animation: none; }
+}
+.card-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 10px 20px;
+    background: var(--critical);
+    color: #fff;
+}
+.card-head h2 { margin: 0; font-size: 18px; }
+.card-body { padding: 16px 20px; }
+.to { margin: 0; font-size: 18px; font-weight: 600; }
+.result { margin: 8px 0; font-size: 20px; }
+.result strong { font-size: 44px; line-height: 1.2; color: var(--critical); }
+dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 20px;
+    margin: 0 0 12px;
+}
+dt { color: var(--sub); }
+dd { margin: 0; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; color: var(--sub); }
+pre {
+    max-height: 360px;
+    margin: 10px 0 0;
+    padding: 12px;
+    overflow: auto;
+    background: #f5f7f9;
+    font-size: 13px;
+}
+footer { color: var(--sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+    <div class="inner">
+        <h1>担当医への通知</h1>
+        <p id="status" role="status">接続中</p>
+    </div>
+</header>
+<main class="inner">
+    <p id="empty" hidden>新しい通知はありません</p>
+    <div id="list" aria-live="polite"></div>
+</main>
+<footer class="inner">デモ用の画面です。患者と医師はすべて架空のもので、しきい値は診療の基準を示すものではありません。</footer>
+
+<template id="card">
+    <article class="card">
+        <div class="card-head">
+            <h2 data-field="title"></h2>
+            <span data-field="count"></span>
+        </div>
+        <div class="card-body">
+            <p class="to" data-field="practitioner"></p>
+            <p class="result"><span data-field="item"></span> <strong data-field="value"></strong> <span data-field="unit"></span></p>
+            <dl>
+                <dt>患者</dt><dd data-field="patient"></dd>
+                <dt>基準範囲</dt><dd data-field="range"></dd>
+                <dt>検査日時</dt><dd data-field="effective"></dd>
+                <dt>受信日時</dt><dd data-field="received"></dd>
+            </dl>
+            <details>
+                <summary>届いたデータを見る (<span data-field="reference"></span>)</summary>
+                <pre data-field="json"></pre>
+            </details>
+        </div>
+    </article>
+</template>
+
+<script>
+const statusElement = document.getElementById("status");
+const emptyElement = document.getElementById("empty");
+const listElement = document.getElementById("list");
+const template = document.getElementById("card");
+const cards = new Map();
+let loaded = false;
+
+function formatDate(value) {
+    return value
+        ? new Date(value).toLocaleString("ja-JP", { dateStyle: "long", timeStyle: "medium" })
+        : "不明";
+}
+
+function relatedName(notification, name, suffix) {
+    if (name) return `${name} ${suffix}`;
+    return notification.lookup === "pending" ? "確認中" : "取得できませんでした";
+}
+
+function formatRange({ low, high, unit }) {
+    if (low === undefined && high === undefined) return "不明";
+    return `${low ?? ""}〜${high ?? ""} ${unit ?? ""}`;
+}
+
+function fill(card, notification) {
+    const fields = {
+        title: notification.interpretation === "HH" ? "至急: 危険な高値です" : "至急: 検査結果を確認してください",
+        count: notification.count > 1 ? `${notification.count} 回受信` : "",
+        practitioner: `担当医: ${relatedName(notification, notification.practitioner, "先生")}`,
+        item: notification.item ?? "検査結果",
+        value: notification.value ?? "不明",
+        unit: notification.unit ?? "",
+        patient: relatedName(notification, notification.patient, "さん"),
+        range: formatRange(notification),
+        effective: formatDate(notification.effectiveDateTime),
+        received: formatDate(notification.receivedAt),
+        reference: `Observation/${notification.id}`,
+        json: notification.json,
+    };
+    for (const [name, text] of Object.entries(fields)) {
+        const element = card.querySelector(`[data-field="${name}"]`);
+        if (element.textContent !== text) element.textContent = text;
+    }
+}
+
+// notifications は新しい順に並んでいる
+function render(notifications) {
+    const keys = new Set();
+    for (const notification of [...notifications].reverse()) {
+        const key = `${notification.id}/${notification.versionId}`;
+        keys.add(key);
+        let card = cards.get(key);
+        if (!card) {
+            card = template.content.cloneNode(true).querySelector(".card");
+            card.classList.toggle("new", loaded);
+            cards.set(key, card);
+            fill(card, notification);
+            listElement.prepend(card);
+        } else {
+            fill(card, notification);
+        }
+    }
+    // コンテナを作り直すと履歴が消えるので、画面からも取り除く
+    for (const [key, card] of cards) {
+        if (!keys.has(key)) {
+            card.remove();
+            cards.delete(key);
+        }
+    }
+    emptyElement.hidden = notifications.length > 0;
+    loaded = true;
+}
+
+function setStatus(className, text) {
+    statusElement.className = className;
+    statusElement.textContent = text;
+}
+
+function connect() {
+    const events = new EventSource("/events");
+    events.onopen = () => setStatus("connected", "通知を待っています");
+    events.onmessage = ({ data }) => render(JSON.parse(data));
+    events.onerror = () => {
+        setStatus("stopped", "通知システム停止中");
+        // ブラウザが再接続をあきらめた場合は、自分でつなぎ直す
+        if (events.readyState === EventSource.CLOSED) setTimeout(connect, 2000);
+    };
+}
+connect();
+</script>
+</body>
+</html>
