@@ -1,0 +1,21 @@
+{
+  "resourceType": "Subscription",
+  "id": "1000",
+  "meta": {
+    "versionId": "1",
+    "lastUpdated": "2026-12-22T03:43:15.795+00:00",
+    "tag": [ {
+      "system": "http://hapifhir.io/fhir/StructureDefinition/subscription-matching-strategy",
+      "code": "DATABASE",
+      "display": "Database"
+    } ]
+  },
+  "status": "requested",
+  "reason": "血清カリウムが 6.0 mmol/L を超えた検査結果を通知する",
+  "criteria": "Observation?code=urn:oid:1.2.392.200119.4.504|3H015000002326101&value-quantity=gt6.0&status=final",
+  "channel": {
+    "type": "rest-hook",
+    "endpoint": "http://notification-receiver:8080/critical-lab-results",
+    "payload": "application/fhir+json"
+  }
+}

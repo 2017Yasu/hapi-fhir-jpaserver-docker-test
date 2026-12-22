@@ -1,0 +1,7 @@
+{
+  "resourceType": "Parameters",
+  "parameter": [ {
+    "name": "information",
+    "valueString": "Subscription triggering job submitted as JOB ID: 2b947619-143a-4df7-8a93-b2cc1a5ca7cd"
+  } ]
+}

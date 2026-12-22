@@ -1,0 +1,120 @@
+{
+  "resourceType": "Bundle",
+  "id": "19d9eca6-1ee7-4af6-8191-3982b02b0ad4",
+  "type": "transaction-response",
+  "link": [ {
+    "relation": "self",
+    "url": "http://localhost:8080/fhir"
+  } ],
+  "entry": [ {
+    "response": {
+      "status": "201 Created",
+      "location": "Patient/1004/_history/1",
+      "etag": "1",
+      "lastModified": "2026-12-22T03:43:24.743+00:00",
+      "outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [ {
+          "severity": "information",
+          "code": "informational",
+          "details": {
+            "coding": [ {
+              "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+              "code": "SUCCESSFUL_CREATE_NO_CONDITIONAL_MATCH",
+              "display": "Conditional create succeeded: no existing resource matched the conditional URL."
+            } ]
+          },
+          "diagnostics": "Successfully conditionally created resource \"Patient/1004/_history/1\". No existing resources matched URL \"identifier=http://example.org/fhir/sid/patient-id|demo-0001\". Took 38ms."
+        } ]
+      }
+    }
+  }, {
+    "response": {
+      "status": "201 Created",
+      "location": "Practitioner/1005/_history/1",
+      "etag": "1",
+      "lastModified": "2026-12-22T03:43:24.743+00:00",
+      "outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [ {
+          "severity": "information",
+          "code": "informational",
+          "details": {
+            "coding": [ {
+              "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+              "code": "SUCCESSFUL_CREATE_NO_CONDITIONAL_MATCH",
+              "display": "Conditional create succeeded: no existing resource matched the conditional URL."
+            } ]
+          },
+          "diagnostics": "Successfully conditionally created resource \"Practitioner/1005/_history/1\". No existing resources matched URL \"identifier=http://example.org/fhir/sid/practitioner-id|demo-dr-01\". Took 14ms."
+        } ]
+      }
+    }
+  }, {
+    "response": {
+      "status": "201 Created",
+      "location": "ServiceRequest/1001/_history/1",
+      "etag": "1",
+      "lastModified": "2026-12-22T03:43:24.743+00:00",
+      "outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [ {
+          "severity": "information",
+          "code": "informational",
+          "details": {
+            "coding": [ {
+              "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+              "code": "SUCCESSFUL_CREATE",
+              "display": "Create succeeded."
+            } ]
+          },
+          "diagnostics": "Successfully created resource \"ServiceRequest/1001/_history/1\". Took 48ms."
+        } ]
+      }
+    }
+  }, {
+    "response": {
+      "status": "201 Created",
+      "location": "Specimen/1002/_history/1",
+      "etag": "1",
+      "lastModified": "2026-12-22T03:43:24.743+00:00",
+      "outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [ {
+          "severity": "information",
+          "code": "informational",
+          "details": {
+            "coding": [ {
+              "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+              "code": "SUCCESSFUL_CREATE",
+              "display": "Create succeeded."
+            } ]
+          },
+          "diagnostics": "Successfully created resource \"Specimen/1002/_history/1\". Took 9ms."
+        } ]
+      }
+    }
+  }, {
+    "response": {
+      "status": "201 Created",
+      "location": "Observation/1003/_history/1",
+      "etag": "1",
+      "lastModified": "2026-12-22T03:43:24.743+00:00",
+      "outcome": {
+        "resourceType": "OperationOutcome",
+        "issue": [ {
+          "severity": "information",
+          "code": "informational",
+          "details": {
+            "coding": [ {
+              "system": "https://hapifhir.io/fhir/CodeSystem/hapi-fhir-storage-response-code",
+              "code": "SUCCESSFUL_CREATE",
+              "display": "Create succeeded."
+            } ]
+          },
+          "diagnostics": "Successfully created resource \"Observation/1003/_history/1\". Took 53ms."
+        } ]
+      }
+    }
+  } ]
+}
