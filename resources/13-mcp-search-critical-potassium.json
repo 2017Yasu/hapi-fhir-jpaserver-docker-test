@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "search-fhir-resources",
+    "arguments": {
+      "resourceType": "Observation",
+      "query": "code=urn:oid:1.2.392.200119.4.504|3H015000002326101&value-quantity=gt6.0&status=final"
+    }
+  }
+}
