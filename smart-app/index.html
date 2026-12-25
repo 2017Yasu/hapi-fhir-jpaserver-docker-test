@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>検査結果ビューア</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.2/bundle/fhir-client.min.js"
+    integrity="sha384-95AUNixMFR0rpYHmLFXQVHqZnmXAd+vilhtPuzDRY5kgLpi9pXVYtL7ZjO0B01du"
+    crossorigin="anonymous"></script>
+<style>
+:root { --ink: #1d2733; --sub: #566372; --line: #d5dce3; --accent: #1f5f99; --alert: #b3261e; }
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #eef2f5;
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif;
+    line-height: 1.6;
+}
+header { background: #fff; border-bottom: 1px solid var(--line); }
+.inner { max-width: 760px; margin: 0 auto; padding: 16px 24px; }
+header .inner { display: flex; align-items: center; justify-content: space-between; }
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+section { margin: 0 0 20px; padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+p { margin: 0 0 8px; }
+.name { font-size: 24px; font-weight: 600; }
+.sub { color: var(--sub); }
+.alert { color: var(--alert); font-weight: 600; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--sub); font-weight: 600; }
+a.button, button {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+a.button.primary { background: var(--accent); color: #fff; }
+code, pre { font-family: Consolas, Menlo, monospace; font-size: 14px; }
+pre { margin: 0 0 8px; padding: 12px; background: #f4f6f8; white-space: pre-wrap; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+<div class="inner">
+<h1>検査結果ビューア</h1>
+<button id="logout" type="button" hidden>ログアウト</button>
+</div>
+</header>
+<main class="inner">
+<section id="login" hidden>
+<p id="message">自分の検査結果を見るには、ログインしてください。</p>
+<a class="button primary" href="launch.html">ログイン</a>
+</section>
+<div id="content" hidden>
+<section>
+<h2>患者</h2>
+<p id="name" class="name"></p>
+<p id="profile" class="sub"></p>
+</section>
+<section>
+<h2>検査結果</h2>
+<table>
+<thead><tr><th>日付</th><th>項目</th><th>結果</th><th>基準範囲</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+</section>
+<section>
+<h2>アクセス制御の確認</h2>
+<table>
+<thead><tr><th>リクエスト</th><th>内容</th><th>結果</th></tr></thead>
+<tbody id="checks"></tbody>
+</table>
+</section>
+<section>
+<h2>トークン</h2>
+<p>許可されたスコープ: <code id="scope"></code></p>
+<p>アクセストークンの中身:</p>
+<pre id="claims"></pre>
+<button id="copy" type="button">アクセストークンをコピー</button>
+</section>
+</div>
+</main>
+<script>
+const FHIR_BASE_URL = "http://localhost:8080/fhir";
+const LOGOUT_URL = "http://localhost:8180/realms/fhir/protocol/openid-connect/logout";
+const $ = (id) => document.getElementById(id);
+
+function addRow(tbody, cells) {
+    const row = tbody.insertRow();
+    for (const { text, alert } of cells) {
+        const cell = row.insertCell();
+        cell.textContent = text;
+        cell.classList.toggle("alert", Boolean(alert));
+    }
+}
+
+function decodeClaims(jwt) {
+    const base64 = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function showPatient(patient) {
+    $("name").textContent = patient.name?.[0]?.text ?? patient.id;
+    $("profile").textContent = `${patient.birthDate} 生まれ (Patient/${patient.id})`;
+}
+
+function showResults(observations) {
+    for (const { effectiveDateTime, code, valueQuantity, referenceRange } of observations) {
+        const low = referenceRange?.[0]?.low?.value;
+        const high = referenceRange?.[0]?.high?.value;
+        const abnormal = valueQuantity.value < low || valueQuantity.value > high;
+        addRow($("results"), [
+            { text: effectiveDateTime.slice(0, 10) },
+            { text: code.text },
+            { text: `${valueQuantity.value} ${valueQuantity.unit}${abnormal ? " (基準範囲外)" : ""}`, alert: abnormal },
+            { text: `${low}〜${high}` },
+        ]);
+    }
+}
+
+// fhirclient を通さずに呼び出し、HAPI が返したステータスをそのまま表示する
+async function showChecks(token, patientId) {
+    const other = patientId === "patient-taro" ? "patient-sakura" : "patient-taro";
+    const authorized = { Authorization: `Bearer ${token}` };
+    const checks = [
+        ["自分の情報", `Patient/${patientId}`, authorized],
+        ["他の患者の情報", `Patient/${other}`, authorized],
+        ["他の患者の検査結果", `Observation?patient=${other}`, authorized],
+        ["許可されていない種類 (病名)", `Condition?patient=${patientId}`, authorized],
+        ["トークンなし", `Patient/${patientId}`, {}],
+    ];
+    for (const [label, path, headers] of checks) {
+        const { status } = await fetch(`${FHIR_BASE_URL}/${path}`, { headers });
+        addRow($("checks"), [{ text: `GET ${path}` }, { text: label }, { text: status }]);
+    }
+}
+
+async function main() {
+    // ログインから戻ってきたときと、ログイン済みで再読み込みしたときだけ ready() を呼ぶ
+    const params = new URLSearchParams(location.search);
+    if (!params.has("code") && !params.has("error") && !sessionStorage.getItem("SMART_KEY")) {
+        $("login").hidden = false;
+        return;
+    }
+
+    const client = await FHIR.oauth2.ready();
+    const { access_token: token, id_token: idToken, scope } = client.state.tokenResponse;
+    $("logout").hidden = false;
+    $("logout").addEventListener("click", () => {
+        sessionStorage.clear();
+        location.href = `${LOGOUT_URL}?${new URLSearchParams({
+            id_token_hint: idToken,
+            post_logout_redirect_uri: new URL("index.html", location.href).href,
+        })}`;
+    });
+
+    showPatient(await client.patient.read());
+    showResults(await client.request(`Observation?patient=${client.patient.id}&_sort=-date`,
+        { pageLimit: 0, flat: true }));
+    $("scope").textContent = scope;
+    $("claims").textContent = JSON.stringify(decodeClaims(token), null, 2);
+    $("copy").addEventListener("click", () => navigator.clipboard.writeText(token));
+    $("content").hidden = false;
+    await showChecks(token, client.patient.id);
+}
+
+main().catch((error) => {
+    console.error(error);
+    sessionStorage.clear();
+    $("message").textContent = `表示できませんでした。もう一度ログインしてください。(${error.message})`;
+    $("content").hidden = true;
+    $("login").hidden = false;
+});
+</script>
+</body>
+</html>

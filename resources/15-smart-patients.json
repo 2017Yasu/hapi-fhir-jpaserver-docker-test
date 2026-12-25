@@ -1,0 +1,266 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-taro",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-0001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 太郎",
+            "family": "架空",
+            "given": [
+              "太郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1960-01-01"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/patient-taro"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "patient-sakura",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-0002"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 桜",
+            "family": "見本",
+            "given": [
+              "桜"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1985-04-10"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/patient-sakura"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "potassium-taro-1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "Patient/patient-taro"
+        },
+        "effectiveDateTime": "2026-12-21T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/potassium-taro-1"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "potassium-taro-2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "Patient/patient-taro"
+        },
+        "effectiveDateTime": "2026-12-24T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/potassium-taro-2"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "potassium-sakura-1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "Patient/patient-sakura"
+        },
+        "effectiveDateTime": "2026-12-22T10:00:00+09:00",
+        "valueQuantity": {
+          "value": 3.9,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/potassium-sakura-1"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-taro",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "高血圧症"
+        },
+        "subject": {
+          "reference": "Patient/patient-taro"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-taro"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "condition-sakura",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "鉄欠乏性貧血"
+        },
+        "subject": {
+          "reference": "Patient/patient-sakura"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/condition-sakura"
+      }
+    }
+  ]
+}

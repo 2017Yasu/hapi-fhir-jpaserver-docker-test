@@ -9,7 +9,7 @@
 ## 必要なもの
 
 - Docker と Docker Compose
-- JDK 17 以上と Maven (記事 04 のインターセプタをビルドする場合のみ)
+- JDK 17 以上と Maven (記事 04、11 のインターセプタなどをビルドする場合のみ)
 - Claude Code (記事 09、10 で AI から操作する場合のみ)
 - Node.js (記事 10 で正解と比べる場合のみ)
 
@@ -51,14 +51,16 @@ docker compose -f compose/compose.postgres.yml down
 | [08. Subscription で検査結果の異常値を通知する](docs/08.subscription.md) | `compose.subscription.yml` |
 | [09. HAPI JPA Server を MCP サーバーとして使い、AI から FHIR のデータを操作する](docs/09.mcp-server.md) | `compose.mcp.yml` |
 | [10. AI に複数の患者をまとめて調べてもらい、正解と比べる](docs/10.mcp-cohort-analysis.md) | `compose.mcp.yml` |
+| [11. SMART on FHIR で HAPI JPA Server に認証を付け、患者が自分のデータだけを見られるようにする](docs/11.smart-on-fhir.md) | `compose.smart.yml` |
 
 他の Compose ファイルを使うときは、以下の点に注意してください。
 
 - どれも同じコンテナ名とポート 8080 を使うので、一つずつ起動してください。
 - `compose.custom-interceptor.yml` は、先に `my-interceptors` ディレクトリで `mvn clean package` を実行しておく必要があります。
+- `compose.smart.yml` は、先に `my-interceptors` と `keycloak/patient-mapper` の両方で `mvn clean package` を実行しておく必要があります。
 - `compose.ig-ips.yml` は、バージョンの不一致によるエラーを説明するためのもので、起動に失敗します。動かす場合は `compose.ig-ips-1.1.0.yml` を使ってください。
 - `compose.ig-jp-core-1.1.2.yml` は、先にパッケージのダウンロードが必要です。手順は[記事 05](docs/05.implementation-guides.md#パッケージのダウンロード) にあります。
-- `compose.mcp.yml` 以外でも、認証のない MCP のエンドポイント `/mcp/messages` がデフォルトで有効です。詳しくは[記事 09](docs/09.mcp-server.md#公開する前に気をつけること) を参照してください。
+- `compose.smart.yml` 以外では、認証のない MCP のエンドポイント `/mcp/messages` がデフォルトで有効です。詳しくは[記事 09](docs/09.mcp-server.md#公開する前に気をつけること) を参照してください。
 - `compose.postgres.yml`、`compose.custom-interceptor.yml`、`compose.ig-svcm.yml` は、データの保存先 (`data/hapi.postgres.data`) が同じです。
 
 ## ディレクトリ構成
@@ -71,9 +73,11 @@ docker compose -f compose/compose.postgres.yml down
 | `configs/` | HAPI FHIR JPA Server の設定ファイルと、MCP クライアントの接続設定 (記事 09、10) |
 | `resources/` | サーバーに登録するリソース |
 | `results/` | サーバーから返ってきた結果 |
-| `my-interceptors/` | カスタムインターセプタの Maven プロジェクト (記事 04) |
+| `my-interceptors/` | カスタムインターセプタの Maven プロジェクト (記事 04、11) |
 | `notification-receiver/` | 通知を受け取って画面に表示するサーバー (記事 08) |
 | `potassium-demo/` | 架空の患者データの生成と、AI の回答の採点に使うスクリプト (記事 10) |
+| `keycloak/` | Keycloak の設定と、トークンのレスポンスに患者の ID を入れる拡張 (記事 11) |
+| `smart-app/` | ログインして自分の検査結果を見るアプリ (記事 11) |
 | `sample_logs/` | リソースの検証中にメモリ不足で失敗したときのログ (`v7.2.0`、記事 05) |
 
 ## 記事を編集する場合

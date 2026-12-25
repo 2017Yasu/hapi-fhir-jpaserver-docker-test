@@ -1,0 +1,18 @@
+spring:
+  ai:
+    mcp:
+      server:
+        enabled: false
+hapi:
+  fhir:
+    # API のドキュメントは、トークンがなくても見えてしまう
+    openapi_enabled: false
+    # アプリの画面 (ブラウザ) から呼び出せるようにする
+    cors:
+      allowed_origin:
+        - "http://localhost:8090"
+    # 上から順に登録される。認証を最初に置く
+    custom-interceptor-classes:
+      - com.example.fhir.smart.SmartAuthenticationInterceptor
+      - com.example.fhir.smart.SmartSearchNarrowingInterceptor
+      - com.example.fhir.smart.SmartAuthorizationInterceptor

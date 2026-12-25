@@ -1,0 +1,226 @@
+{
+  "realm": "fhir",
+  "enabled": true,
+  "displayName": "FHIR デモ",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "ja"
+  ],
+  "defaultLocale": "ja",
+  "sslRequired": "external",
+  "accessTokenLifespan": 300,
+  "clientScopes": [
+    {
+      "name": "fhir-server",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "sub",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "config": {
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "http://localhost:8080/fhir",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "name": "fhirUser",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "ログインした人の FHIR リソースの確認"
+      },
+      "protocolMappers": [
+        {
+          "name": "fhirUser",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "fhir_user",
+            "claim.name": "fhirUser",
+            "jsonType.label": "String",
+            "access.token.claim": "false",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "launch/patient",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "どの患者のデータを見るかの確認"
+      },
+      "protocolMappers": [
+        {
+          "name": "patient",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "patient_id",
+            "claim.name": "patient",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "patient (token response)",
+          "protocol": "openid-connect",
+          "protocolMapper": "smart-patient-response-mapper",
+          "config": {}
+        }
+      ]
+    },
+    {
+      "name": "patient/Patient.rs",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "患者の基本情報の閲覧"
+      }
+    },
+    {
+      "name": "patient/Observation.rs",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "検査結果の閲覧"
+      }
+    },
+    {
+      "name": "system/*.cruds",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    }
+  ],
+  "defaultDefaultClientScopes": [
+    "fhir-server"
+  ],
+  "clients": [
+    {
+      "clientId": "smart-app",
+      "name": "検査結果ビューア",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "consentRequired": true,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "http://localhost:8090/index.html"
+      ],
+      "webOrigins": [
+        "http://localhost:8090"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8090/index.html"
+      },
+      "defaultClientScopes": [
+        "fhir-server"
+      ],
+      "optionalClientScopes": [
+        "fhirUser",
+        "launch/patient",
+        "patient/Patient.rs",
+        "patient/Observation.rs"
+      ]
+    },
+    {
+      "clientId": "data-loader",
+      "name": "デモデータの登録",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "data-loader-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "fhir-server"
+      ],
+      "optionalClientScopes": [
+        "system/*.cruds"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "taro",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "taro-password",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "patient_id": [
+          "patient-taro"
+        ],
+        "fhir_user": [
+          "Patient/patient-taro"
+        ]
+      }
+    },
+    {
+      "username": "sakura",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "sakura-password",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "patient_id": [
+          "patient-sakura"
+        ],
+        "fhir_user": [
+          "Patient/patient-sakura"
+        ]
+      }
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\"]}},{\"name\":\"email\",\"displayName\":\"${email}\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]}},{\"name\":\"patient_id\",\"displayName\":\"Patient ID\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]}},{\"name\":\"fhir_user\",\"displayName\":\"fhirUser\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]}}]}"
+          ]
+        }
+      }
+    ]
+  }
+}

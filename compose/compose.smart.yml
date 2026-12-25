@@ -1,0 +1,47 @@
+services:
+  fhir:
+    container_name: fhir
+    image: "hapiproject/hapi:v9.0.0-1"
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # トークンの iss と aud は、ブラウザから見た URL になる
+      SMART_ISSUER: http://localhost:8180/realms/fhir
+      SMART_AUDIENCE: http://localhost:8080/fhir
+      # 公開鍵は、コンテナ間の通信で取得する
+      SMART_JWKS_URL: http://keycloak:8080/realms/fhir/protocol/openid-connect/certs
+    configs:
+      - source: hapi
+        target: /app/config/application.yaml
+      - source: hapi-extra-classes
+        target: /app/extra-classes
+    depends_on:
+      - keycloak
+
+  keycloak:
+    container_name: keycloak
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: ["start-dev", "--import-realm"]
+    ports:
+      - "127.0.0.1:8180:8080"
+    environment:
+      KC_HOSTNAME: http://localhost:8180
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    volumes:
+      - ../keycloak/fhir-realm.json:/opt/keycloak/data/import/fhir-realm.json:ro
+      - ../keycloak/patient-mapper/target/patient-mapper.jar:/opt/keycloak/providers/patient-mapper.jar:ro
+
+  smart-app:
+    container_name: smart-app
+    image: nginx:1.29.1-bookworm
+    ports:
+      - "127.0.0.1:8090:80"
+    volumes:
+      - ../smart-app:/usr/share/nginx/html:ro
+
+configs:
+  hapi:
+     file: ../configs/smart.application.yaml
+  hapi-extra-classes:
+     file: ../my-interceptors/target
