@@ -1,0 +1,3414 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001001",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 一郎",
+            "family": "架空",
+            "given": [
+              "一郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1940-01-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000001",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001001"
+        },
+        "effectiveDateTime": "2026-11-10T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000002",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001001"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001002",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1002"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 花子",
+            "family": "架空",
+            "given": [
+              "花子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1947-02-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000004",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001002"
+        },
+        "effectiveDateTime": "2026-11-12T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000005",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ロサルタンカリウム錠50mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001002"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000006",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001002"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001003",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1003"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 次郎",
+            "family": "架空",
+            "given": [
+              "次郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1954-03-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000008",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001003"
+        },
+        "effectiveDateTime": "2026-11-20T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5.3,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000009",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ロサルタンカリウム錠50mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001003"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000010",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001003"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001004",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1004"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 桜子",
+            "family": "架空",
+            "given": [
+              "桜子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1961-04-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000012",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001004"
+        },
+        "effectiveDateTime": "2026-10-05T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000013",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001004"
+        },
+        "effectiveDateTime": "2026-11-16T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000014",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001004"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001005",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1005"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 三郎",
+            "family": "架空",
+            "given": [
+              "三郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1968-05-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000016",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001005"
+        },
+        "effectiveDateTime": "2026-12-01T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.3,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000017",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001005"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000018",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "カリウム再検査"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001005"
+        },
+        "authoredOn": "2026-12-01T15:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001006",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1006"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "架空 梅子",
+            "family": "架空",
+            "given": [
+              "梅子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1975-06-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000020",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001006"
+        },
+        "effectiveDateTime": "2026-11-18T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000021",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "エナラプリルマレイン酸塩錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001006"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001007",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1007"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "仮名 一郎",
+            "family": "仮名",
+            "given": [
+              "一郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1982-07-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000023",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001007"
+        },
+        "effectiveDateTime": "2026-10-20T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000024",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001007"
+        },
+        "effectiveDateTime": "2026-12-03T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.7,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000025",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ロサルタンカリウム錠50mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001007"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000026",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "スピロノラクトン錠25mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001007"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001008",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1008"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "仮名 花子",
+            "family": "仮名",
+            "given": [
+              "花子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1944-08-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000028",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001008"
+        },
+        "effectiveDateTime": "2026-11-25T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 3.9,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000029",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ランソプラゾールOD錠15mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001008"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001009",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1009"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "仮名 次郎",
+            "family": "仮名",
+            "given": [
+              "次郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1951-09-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000031",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001009"
+        },
+        "effectiveDateTime": "2026-11-11T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.3,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000032",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001009"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000033",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001009"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001010",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1010"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "仮名 桜子",
+            "family": "仮名",
+            "given": [
+              "桜子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1958-01-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000035",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001010"
+        },
+        "effectiveDateTime": "2026-11-28T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5.4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000036",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001010"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001011",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1011"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "仮名 三郎",
+            "family": "仮名",
+            "given": [
+              "三郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1965-02-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000038",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001011"
+        },
+        "effectiveDateTime": "2026-11-05T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000039",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001011"
+        },
+        "effectiveDateTime": "2026-11-07T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000040",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001011"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000041",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "completed",
+        "intent": "order",
+        "code": {
+          "text": "カリウム再検査"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001011"
+        },
+        "authoredOn": "2026-11-05T15:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001012",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1012"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "仮名 梅子",
+            "family": "仮名",
+            "given": [
+              "梅子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1972-03-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000043",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001012"
+        },
+        "effectiveDateTime": "2026-11-13T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000044",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ランソプラゾールOD錠15mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001012"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000045",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001012"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001013",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1013"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 一郎",
+            "family": "見本",
+            "given": [
+              "一郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1979-04-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000047",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001013"
+        },
+        "effectiveDateTime": "2026-11-26T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000048",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "エナラプリルマレイン酸塩錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001013"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000049",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "スピロノラクトン錠25mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001013"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001014",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1014"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 花子",
+            "family": "見本",
+            "given": [
+              "花子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1941-05-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000051",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001014"
+        },
+        "effectiveDateTime": "2026-11-17T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 3.8,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000052",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001014"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001015",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1015"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 次郎",
+            "family": "見本",
+            "given": [
+              "次郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1948-06-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000054",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001015"
+        },
+        "effectiveDateTime": "2026-12-02T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000055",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001015"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000056",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "revoked",
+        "intent": "order",
+        "code": {
+          "text": "カリウム再検査"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001015"
+        },
+        "authoredOn": "2026-12-02T15:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001016",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1016"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 桜子",
+            "family": "見本",
+            "given": [
+              "桜子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1955-07-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000058",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001016"
+        },
+        "effectiveDateTime": "2026-11-19T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000059",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ロサルタンカリウム錠50mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001016"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001017",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1017"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 三郎",
+            "family": "見本",
+            "given": [
+              "三郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1962-08-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000061",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001017"
+        },
+        "effectiveDateTime": "2026-11-30T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000062",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001017"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000063",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ランソプラゾールOD錠15mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001017"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001018",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1018"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "見本 梅子",
+            "family": "見本",
+            "given": [
+              "梅子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1969-09-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000065",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001018"
+        },
+        "effectiveDateTime": "2026-10-15T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000066",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "preliminary",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001018"
+        },
+        "effectiveDateTime": "2026-12-04T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000067",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ロサルタンカリウム錠50mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001018"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001019",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1019"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "例示 一郎",
+            "family": "例示",
+            "given": [
+              "一郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1976-01-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000069",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001019"
+        },
+        "effectiveDateTime": "2026-11-14T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000070",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001019"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001020",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1020"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "例示 花子",
+            "family": "例示",
+            "given": [
+              "花子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1983-02-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000072",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001020"
+        },
+        "effectiveDateTime": "2026-12-05T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000073",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "エナラプリルマレイン酸塩錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001020"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000074",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001020"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000075",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "カリウム再検査"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001020"
+        },
+        "authoredOn": "2026-12-05T15:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001021",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1021"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "例示 次郎",
+            "family": "例示",
+            "given": [
+              "次郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1945-03-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000077",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001021"
+        },
+        "effectiveDateTime": "2026-11-21T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000078",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001021"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001022",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1022"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "例示 桜子",
+            "family": "例示",
+            "given": [
+              "桜子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1952-04-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000080",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001022"
+        },
+        "effectiveDateTime": "2026-11-24T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5.5,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000081",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "stopped",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ロサルタンカリウム錠50mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001022"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000082",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001022"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001023",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1023"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "例示 三郎",
+            "family": "例示",
+            "given": [
+              "三郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1959-05-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000084",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001023"
+        },
+        "effectiveDateTime": "2026-11-15T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.7,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000085",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "スピロノラクトン錠25mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001023"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001024",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1024"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "例示 梅子",
+            "family": "例示",
+            "given": [
+              "梅子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1966-06-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000087",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001024"
+        },
+        "effectiveDateTime": "2026-11-04T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000088",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001024"
+        },
+        "effectiveDateTime": "2026-11-06T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.8,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000089",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ランソプラゾールOD錠15mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001024"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001025",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1025"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "試験 一郎",
+            "family": "試験",
+            "given": [
+              "一郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1973-07-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000091",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001025"
+        },
+        "effectiveDateTime": "2026-11-22T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.3,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000092",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001025"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000093",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001025"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001026",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1026"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "試験 花子",
+            "family": "試験",
+            "given": [
+              "花子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1980-08-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000095",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001026"
+        },
+        "effectiveDateTime": "2026-12-06T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 6.9,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000096",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ランソプラゾールOD錠15mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001026"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000097",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001026"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000098",
+      "resource": {
+        "resourceType": "ServiceRequest",
+        "status": "active",
+        "intent": "order",
+        "code": {
+          "text": "腹部超音波検査"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001026"
+        },
+        "authoredOn": "2026-12-06T15:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "ServiceRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001027",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1027"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "試験 次郎",
+            "family": "試験",
+            "given": [
+              "次郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1942-09-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000100",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001027"
+        },
+        "effectiveDateTime": "2026-11-23T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000101",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001027"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001028",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1028"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "試験 桜子",
+            "family": "試験",
+            "given": [
+              "桜子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1949-01-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000103",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001028"
+        },
+        "effectiveDateTime": "2026-10-25T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.6,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000104",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001028"
+        },
+        "effectiveDateTime": "2026-11-27T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 5.1,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000105",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "スピロノラクトン錠25mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001028"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000106",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001028"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001029",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1029"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "試験 三郎",
+            "family": "試験",
+            "given": [
+              "三郎"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1956-02-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000108",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001029"
+        },
+        "effectiveDateTime": "2026-11-09T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.4,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000109",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "ランソプラゾールOD錠15mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001029"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000001030",
+      "resource": {
+        "resourceType": "Patient",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/sid/patient-id",
+            "value": "demo-1030"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "text": "試験 梅子",
+            "family": "試験",
+            "given": [
+              "梅子"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1963-03-15"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000111",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "urn:oid:1.2.392.200119.4.504",
+              "code": "3H015000002326101"
+            }
+          ],
+          "text": "カリウム"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001030"
+        },
+        "effectiveDateTime": "2026-11-29T09:00:00+09:00",
+        "valueQuantity": {
+          "value": 4.2,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "referenceRange": [
+          {
+            "low": {
+              "value": 3.6,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            },
+            "high": {
+              "value": 4.8,
+              "unit": "mmol/L",
+              "system": "http://unitsofmeasure.org",
+              "code": "mmol/L"
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000112",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アムロジピン錠5mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001030"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000000000113",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "アトルバスタチン錠10mg"
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000001030"
+        },
+        "authoredOn": "2026-10-01T09:00:00+09:00"
+      },
+      "request": {
+        "method": "POST",
+        "url": "MedicationRequest"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+services:
+  fhir:
+    container_name: fhir
+    image: "hapiproject/hapi:v9.0.0-1"
+    ports:
+      - "127.0.0.1:8080:8080"
+    configs:
+      - source: hapi
+        target: /app/config/application.yaml
+
+configs:
+  hapi:
+     file: ../configs/mcp.application.yaml

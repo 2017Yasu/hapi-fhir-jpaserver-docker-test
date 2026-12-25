@@ -1,0 +1,164 @@
+{
+  "resourceType": "Bundle",
+  "id": "df4b28cf-4e17-474b-bc0b-ffd8fdb94db4",
+  "meta": {
+    "lastUpdated": "2026-12-25T00:19:53.463+00:00"
+  },
+  "type": "searchset",
+  "total": 3,
+  "link": [ {
+    "relation": "self",
+    "url": "http://localhost:8080/fhir/ServiceRequest?_include=ServiceRequest%3Asubject&authored=ge2026-12-25"
+  } ],
+  "entry": [ {
+    "fullUrl": "http://localhost:8080/fhir/ServiceRequest/1114",
+    "resource": {
+      "resourceType": "ServiceRequest",
+      "id": "1114",
+      "meta": {
+        "versionId": "1",
+        "lastUpdated": "2026-12-25T00:18:42.123+00:00"
+      },
+      "status": "active",
+      "intent": "order",
+      "code": {
+        "text": "カリウム再検査"
+      },
+      "subject": {
+        "reference": "Patient/1022"
+      },
+      "authoredOn": "2026-12-25T09:00:00+09:00",
+      "reasonReference": [ {
+        "reference": "Observation/1024"
+      } ]
+    },
+    "search": {
+      "mode": "match"
+    }
+  }, {
+    "fullUrl": "http://localhost:8080/fhir/ServiceRequest/1115",
+    "resource": {
+      "resourceType": "ServiceRequest",
+      "id": "1115",
+      "meta": {
+        "versionId": "1",
+        "lastUpdated": "2026-12-25T00:18:43.449+00:00"
+      },
+      "status": "active",
+      "intent": "order",
+      "code": {
+        "text": "カリウム再検査"
+      },
+      "subject": {
+        "reference": "Patient/1053"
+      },
+      "authoredOn": "2026-12-25T09:00:00+09:00",
+      "reasonReference": [ {
+        "reference": "Observation/1054"
+      } ]
+    },
+    "search": {
+      "mode": "match"
+    }
+  }, {
+    "fullUrl": "http://localhost:8080/fhir/ServiceRequest/1116",
+    "resource": {
+      "resourceType": "ServiceRequest",
+      "id": "1116",
+      "meta": {
+        "versionId": "1",
+        "lastUpdated": "2026-12-25T00:18:43.989+00:00"
+      },
+      "status": "active",
+      "intent": "order",
+      "code": {
+        "text": "カリウム再検査"
+      },
+      "subject": {
+        "reference": "Patient/1094"
+      },
+      "authoredOn": "2026-12-25T09:00:00+09:00",
+      "reasonReference": [ {
+        "reference": "Observation/1095"
+      } ]
+    },
+    "search": {
+      "mode": "match"
+    }
+  }, {
+    "fullUrl": "http://localhost:8080/fhir/Patient/1094",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "1094",
+      "meta": {
+        "versionId": "1",
+        "lastUpdated": "2026-12-25T00:13:02.682+00:00"
+      },
+      "identifier": [ {
+        "system": "http://example.org/fhir/sid/patient-id",
+        "value": "demo-1026"
+      } ],
+      "name": [ {
+        "use": "official",
+        "text": "試験 花子",
+        "family": "試験",
+        "given": [ "花子" ]
+      } ],
+      "gender": "female",
+      "birthDate": "1980-08-15"
+    },
+    "search": {
+      "mode": "include"
+    }
+  }, {
+    "fullUrl": "http://localhost:8080/fhir/Patient/1053",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "1053",
+      "meta": {
+        "versionId": "1",
+        "lastUpdated": "2026-12-25T00:13:02.682+00:00"
+      },
+      "identifier": [ {
+        "system": "http://example.org/fhir/sid/patient-id",
+        "value": "demo-1015"
+      } ],
+      "name": [ {
+        "use": "official",
+        "text": "見本 次郎",
+        "family": "見本",
+        "given": [ "次郎" ]
+      } ],
+      "gender": "male",
+      "birthDate": "1948-06-15"
+    },
+    "search": {
+      "mode": "include"
+    }
+  }, {
+    "fullUrl": "http://localhost:8080/fhir/Patient/1022",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "1022",
+      "meta": {
+        "versionId": "1",
+        "lastUpdated": "2026-12-25T00:13:02.682+00:00"
+      },
+      "identifier": [ {
+        "system": "http://example.org/fhir/sid/patient-id",
+        "value": "demo-1007"
+      } ],
+      "name": [ {
+        "use": "official",
+        "text": "仮名 一郎",
+        "family": "仮名",
+        "given": [ "一郎" ]
+      } ],
+      "gender": "male",
+      "birthDate": "1982-07-15"
+    },
+    "search": {
+      "mode": "include"
+    }
+  } ]
+}

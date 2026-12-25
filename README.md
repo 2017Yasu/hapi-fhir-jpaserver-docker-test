@@ -10,6 +10,8 @@
 
 - Docker と Docker Compose
 - JDK 17 以上と Maven (記事 04 のインターセプタをビルドする場合のみ)
+- Claude Code (記事 09、10 で AI から操作する場合のみ)
+- Node.js (記事 10 で正解と比べる場合のみ)
 
 ## 試してみる
 
@@ -47,6 +49,8 @@ docker compose -f compose/compose.postgres.yml down
 | [06. HAPI JPA Server の CapabilityStatement を見てみる](docs/06.capability-statements.md) | `compose.ig-jp-core-1.1.2.yml` |
 | [07. HAPI JPA Server で SVCM 準拠の Terminology サーバーを立ち上げてみる](docs/07.svcm-terminology-server.md) | `compose.ig-svcm.yml` |
 | [08. Subscription で検査結果の異常値を通知する](docs/08.subscription.md) | `compose.subscription.yml` |
+| [09. HAPI JPA Server を MCP サーバーとして使い、AI から FHIR のデータを操作する](docs/09.mcp-server.md) | `compose.mcp.yml` |
+| [10. AI に複数の患者をまとめて調べてもらい、正解と比べる](docs/10.mcp-cohort-analysis.md) | `compose.mcp.yml` |
 
 他の Compose ファイルを使うときは、以下の点に注意してください。
 
@@ -54,6 +58,7 @@ docker compose -f compose/compose.postgres.yml down
 - `compose.custom-interceptor.yml` は、先に `my-interceptors` ディレクトリで `mvn clean package` を実行しておく必要があります。
 - `compose.ig-ips.yml` は、バージョンの不一致によるエラーを説明するためのもので、起動に失敗します。動かす場合は `compose.ig-ips-1.1.0.yml` を使ってください。
 - `compose.ig-jp-core-1.1.2.yml` は、先にパッケージのダウンロードが必要です。手順は[記事 05](docs/05.implementation-guides.md#パッケージのダウンロード) にあります。
+- `compose.mcp.yml` 以外でも、認証のない MCP のエンドポイント `/mcp/messages` がデフォルトで有効です。詳しくは[記事 09](docs/09.mcp-server.md#公開する前に気をつけること) を参照してください。
 - `compose.postgres.yml`、`compose.custom-interceptor.yml`、`compose.ig-svcm.yml` は、データの保存先 (`data/hapi.postgres.data`) が同じです。
 
 ## ディレクトリ構成
@@ -63,11 +68,12 @@ docker compose -f compose/compose.postgres.yml down
 | `docs/` | 記事 |
 | `images/` | 記事で使う画像 |
 | `compose/` | Compose ファイル |
-| `configs/` | HAPI FHIR JPA Server の設定ファイル |
+| `configs/` | HAPI FHIR JPA Server の設定ファイルと、MCP クライアントの接続設定 (記事 09、10) |
 | `resources/` | サーバーに登録するリソース |
 | `results/` | サーバーから返ってきた結果 |
 | `my-interceptors/` | カスタムインターセプタの Maven プロジェクト (記事 04) |
 | `notification-receiver/` | 通知を受け取って画面に表示するサーバー (記事 08) |
+| `potassium-demo/` | 架空の患者データの生成と、AI の回答の採点に使うスクリプト (記事 10) |
 | `sample_logs/` | リソースの検証中にメモリ不足で失敗したときのログ (`v7.2.0`、記事 05) |
 
 ## 記事を編集する場合

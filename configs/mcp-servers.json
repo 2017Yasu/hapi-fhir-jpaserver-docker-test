@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hapi": {
+      "type": "http",
+      "url": "http://localhost:8080/mcp/messages"
+    }
+  }
+}
