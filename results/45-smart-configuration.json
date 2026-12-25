@@ -1,0 +1,11 @@
+{
+  "issuer": "http://localhost:8180/realms/fhir",
+  "jwks_uri": "http://localhost:8180/realms/fhir/protocol/openid-connect/certs",
+  "authorization_endpoint": "http://localhost:8180/realms/fhir/protocol/openid-connect/auth",
+  "token_endpoint": "http://localhost:8180/realms/fhir/protocol/openid-connect/token",
+  "grant_types_supported": ["authorization_code"],
+  "response_types_supported": ["code"],
+  "code_challenge_methods_supported": ["S256"],
+  "scopes_supported": ["openid", "fhirUser", "launch/patient", "patient/Patient.rs", "patient/Observation.rs"],
+  "capabilities": ["launch-standalone", "client-public", "sso-openid-connect", "context-standalone-patient", "permission-patient", "permission-v2"]
+}

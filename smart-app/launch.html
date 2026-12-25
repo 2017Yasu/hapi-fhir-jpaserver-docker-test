@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ログイン画面に移動しています</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.2/bundle/fhir-client.min.js"
+    integrity="sha384-95AUNixMFR0rpYHmLFXQVHqZnmXAd+vilhtPuzDRY5kgLpi9pXVYtL7ZjO0B01du"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+<p id="message">ログイン画面に移動しています。</p>
+<script>
+FHIR.oauth2.authorize({
+    iss: "http://localhost:8080/fhir",
+    clientId: "smart-app",
+    scope: "openid fhirUser launch/patient patient/Patient.rs patient/Observation.rs",
+    redirectUri: "index.html",
+    pkceMode: "required",
+}).catch((error) => {
+    document.getElementById("message").textContent = `ログインを始められませんでした: ${error.message}`;
+});
+</script>
+</body>
+</html>
